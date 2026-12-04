@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Arch Agent
+Comment=Universal Agentic, Proactive & Omnichannel Customer Support Platform
+Exec="/home/data/Desktop/Arch ai/run.sh"
+Path=/home/data/Desktop/Arch ai
+Icon=/home/data/Desktop/Arch ai/static/icon.svg
+Terminal=false
+Categories=Office;Network;Development;
+StartupWMClass=arch-agent

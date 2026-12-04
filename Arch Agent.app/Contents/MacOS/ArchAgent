@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -e
+
+APP_MACOS_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
+PROJECT_DIR="$( cd "$APP_MACOS_DIR/../../.." >/dev/null 2>&1 && pwd )"
+cd "$PROJECT_DIR"
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+
+if [ -x "$PROJECT_DIR/src-tauri/target/release/arch-agent-desktop" ]; then
+  export ARCH_AGENT_DIR="$PROJECT_DIR"
+  exec "$PROJECT_DIR/src-tauri/target/release/arch-agent-desktop" "$@"
+fi
+
+PYTHON_BIN="$(command -v python3 || true)"
+if [ -z "$PYTHON_BIN" ]; then
+  osascript -e 'display dialog "Python 3 is required to run Arch Agent. Install it from python.org or via Homebrew (brew install python3)." buttons {"OK"} default button "OK" with icon stop with title "Arch Agent"'
+  exit 1
+fi
+
+exec "$PYTHON_BIN" "$PROJECT_DIR/launch.py" "$@"

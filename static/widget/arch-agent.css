@@ -1,0 +1,1021 @@
+/* static/widget/arch-agent.css — Enterprise Professional-Grade Messenger */
+#arch-widget-container {
+  --arch-primary: #4F46E5;
+  --arch-primary-dark: #1E1B4B;
+  --arch-bg: #FFFFFF;
+  --arch-surface: #F8FAFC;
+  --arch-surface-2: #F1F5F9;
+  --arch-text: #0F172A;
+  --arch-text-secondary: #334155;
+  --arch-text-muted: #64748B;
+  --arch-border: rgba(15, 23, 42, 0.09);
+  --arch-radius: 22px;
+  --arch-shadow:
+    0 28px 60px -12px rgba(15, 23, 42, 0.24),
+    0 12px 24px -8px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  --arch-font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  font-family: var(--arch-font);
+  font-size: 16px;
+  text-align: left;
+  letter-spacing: normal;
+  color: var(--arch-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#arch-widget-container *,
+#arch-widget-container *::before,
+#arch-widget-container *::after {
+  box-sizing: border-box;
+}
+
+/* ================================================================
+   FLOATING LAUNCHER
+   ================================================================ */
+#arch-widget-container .arch-launcher {
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--arch-primary) 0%, #0F172A 130%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  box-shadow:
+    0 14px 28px -6px rgba(15, 23, 42, 0.36),
+    0 4px 10px -2px rgba(15, 23, 42, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-radius 0.2s ease;
+  position: relative;
+  outline: none;
+}
+
+#arch-widget-container .arch-launcher:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    0 18px 34px -6px rgba(15, 23, 42, 0.44),
+    0 6px 14px -2px rgba(15, 23, 42, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+#arch-widget-container .arch-launcher:focus-visible {
+  box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--arch-primary);
+}
+
+#arch-widget-container .arch-launcher svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.2s ease;
+}
+
+#arch-widget-container .arch-unread-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: #10B981;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.45);
+}
+
+#arch-widget-container .arch-unread-dot.arch-visible {
+  display: flex;
+}
+
+/* ================================================================
+   PROACTIVE TEASER CARD
+   ================================================================ */
+#arch-widget-container .arch-teaser {
+  position: absolute;
+  bottom: 74px;
+  right: 0;
+  background: rgba(255, 255, 255, 0.98);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  padding: 14px 36px 14px 14px;
+  border-radius: 18px;
+  box-shadow:
+    0 20px 40px -10px rgba(15, 23, 42, 0.2),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
+  width: 296px;
+  max-width: calc(100vw - 48px);
+  display: none;
+  gap: 11px;
+  align-items: flex-start;
+  animation: archSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+#arch-widget-container .arch-teaser:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 24px 44px -10px rgba(15, 23, 42, 0.24),
+    0 0 0 1px rgba(15, 23, 42, 0.12);
+}
+
+#arch-widget-container .arch-teaser-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+#arch-widget-container .arch-teaser-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: #F1F5F9;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  object-fit: cover;
+  display: block;
+}
+
+#arch-widget-container .arch-teaser-online {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #10B981;
+  border: 2px solid #FFFFFF;
+}
+
+#arch-widget-container .arch-teaser-body {
+  min-width: 0;
+  flex: 1;
+}
+
+#arch-widget-container .arch-teaser-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--arch-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+#arch-widget-container .arch-teaser-pill {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #059669;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  padding: 1px 6px;
+  border-radius: 9999px;
+}
+
+#arch-widget-container .arch-teaser-msg {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--arch-text-secondary);
+}
+
+#arch-widget-container .arch-teaser-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  color: var(--arch-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+#arch-widget-container .arch-teaser-close:hover {
+  background: #F1F5F9;
+  color: var(--arch-text);
+}
+
+/* ================================================================
+   MESSENGER WINDOW SHELL
+   ================================================================ */
+#arch-widget-container .arch-chat-window {
+  position: fixed;
+  bottom: 94px;
+  right: 24px;
+  width: 404px;
+  height: 644px;
+  max-height: calc(100vh - 118px);
+  max-width: calc(100vw - 48px);
+  background: var(--arch-bg);
+  border-radius: var(--arch-radius);
+  box-shadow: var(--arch-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    opacity 0.24s ease,
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  pointer-events: none;
+  z-index: 1000000;
+}
+
+#arch-widget-container .arch-chat-window.arch-expanded {
+  width: 520px;
+  height: 740px;
+}
+
+#arch-widget-container .arch-chat-window.arch-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* ================================================================
+   ENTERPRISE HEADER
+   ================================================================ */
+#arch-widget-container .arch-header {
+  position: relative;
+  background:
+    radial-gradient(120% 140% at 10% 0%, var(--arch-primary) 0%, #0F172A 92%);
+  color: #FFFFFF;
+  padding: 16px 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#arch-widget-container .arch-header-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+#arch-widget-container .arch-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+#arch-widget-container .arch-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  object-fit: cover;
+  display: block;
+}
+
+#arch-widget-container .arch-avatar-status {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #34D399;
+  border: 2px solid #0F172A;
+}
+
+#arch-widget-container .arch-header-info {
+  min-width: 0;
+}
+
+#arch-widget-container .arch-header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#arch-widget-container .arch-header-info h4 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#arch-widget-container .arch-ai-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #F8FAFC;
+  flex-shrink: 0;
+}
+
+#arch-widget-container .arch-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#arch-widget-container .arch-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+#arch-widget-container .arch-header-actions button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+#arch-widget-container .arch-header-actions button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+/* Inline Reset Confirmation Bar */
+#arch-widget-container .arch-reset-confirm {
+  background: #FFFBEB;
+  border-bottom: 1px solid #FDE68A;
+  color: #92400E;
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#arch-widget-container .arch-reset-actions {
+  display: flex;
+  gap: 6px;
+}
+
+#arch-widget-container .arch-reset-btn-yes {
+  background: #B45309;
+  color: #FFFFFF;
+  border: none;
+  padding: 4px 11px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#arch-widget-container .arch-reset-btn-no {
+  background: #FFFFFF;
+  color: #78350F;
+  border: 1px solid #FCD34D;
+  padding: 4px 11px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ================================================================
+   VIEW PANELS (CHAT / BOOK / HELP)
+   ================================================================ */
+#arch-widget-container .arch-view {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--arch-surface);
+}
+
+#arch-widget-container .arch-view.arch-view-active {
+  display: flex;
+}
+
+/* ================================================================
+   CHAT MESSAGES STREAM
+   ================================================================ */
+#arch-widget-container .arch-messages {
+  flex: 1;
+  min-height: 140px;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+#arch-widget-container .arch-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+#arch-widget-container .arch-messages::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+#arch-widget-container .arch-msg-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: archMsgIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#arch-widget-container .arch-msg-group.arch-group-user {
+  align-items: flex-end;
+}
+
+#arch-widget-container .arch-msg-group.arch-group-bot {
+  align-items: flex-start;
+}
+
+#arch-widget-container .arch-msg-meta {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748B;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#arch-widget-container .arch-msg {
+  max-width: 88%;
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.52;
+  word-break: break-word;
+}
+
+#arch-widget-container .arch-msg-bot {
+  background: #FFFFFF;
+  color: var(--arch-text);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-top-left-radius: 4px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+#arch-widget-container .arch-msg-human-agent {
+  background: #FFFBEB;
+  color: #78350F;
+  border: 1px solid #FDE68A;
+  border-top-left-radius: 4px;
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.06);
+}
+
+#arch-widget-container .arch-human-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #B45309;
+  background: rgba(245, 158, 11, 0.14);
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+#arch-widget-container .arch-msg-user {
+  background: var(--arch-primary);
+  background: linear-gradient(145deg, var(--arch-primary) 0%, color-mix(in srgb, var(--arch-primary) 76%, #0F172A) 125%);
+  color: #FFFFFF;
+  border-top-right-radius: 4px;
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.25);
+}
+
+#arch-widget-container .arch-tool-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  color: #3730A3;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+#arch-widget-container .arch-inline-code {
+  background: #F1F5F9;
+  color: #0F172A;
+  padding: 1.5px 5px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+/* Quick Action Chips */
+#arch-widget-container .arch-quick-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+  padding: 9px 14px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--arch-border);
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+#arch-widget-container .arch-quick-chips::-webkit-scrollbar {
+  display: none;
+}
+
+#arch-widget-container .arch-chip {
+  flex-shrink: 0;
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: #334155;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+#arch-widget-container .arch-chip:hover {
+  background: #F1F5F9;
+  background: color-mix(in srgb, var(--arch-primary) 10%, #FFFFFF);
+  border-color: var(--arch-primary);
+  color: var(--arch-primary);
+  transform: translateY(-1px);
+}
+
+/* CSAT Rating Card */
+#arch-widget-container .arch-csat-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+#arch-widget-container .arch-csat-stars {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+#arch-widget-container .arch-csat-star {
+  background: none;
+  border: none;
+  padding: 2px;
+  color: #CBD5E1;
+  cursor: pointer;
+  transition: transform 0.12s, color 0.15s;
+  display: inline-flex;
+}
+
+#arch-widget-container .arch-csat-star:hover {
+  transform: scale(1.18);
+}
+
+#arch-widget-container .arch-csat-star.active {
+  color: #F59E0B;
+}
+
+/* Composer */
+#arch-widget-container .arch-composer-wrap {
+  padding: 10px 14px 10px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--arch-border);
+  flex-shrink: 0;
+}
+
+#arch-widget-container .arch-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #F8FAFC;
+  border: 1.5px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 5px 5px 5px 12px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+#arch-widget-container .arch-footer:focus-within {
+  background: #FFFFFF;
+  border-color: var(--arch-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--arch-primary) 16%, transparent);
+}
+
+#arch-widget-container .arch-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--arch-text);
+  outline: none;
+  font-family: inherit;
+  min-width: 0;
+}
+
+#arch-widget-container .arch-input::placeholder {
+  color: #64748B;
+}
+
+#arch-widget-container .arch-send-btn {
+  background: var(--arch-primary);
+  border: none;
+  color: #FFFFFF;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+  flex-shrink: 0;
+}
+
+#arch-widget-container .arch-send-btn:hover {
+  opacity: 0.92;
+  transform: scale(1.04);
+}
+
+#arch-widget-container .arch-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ================================================================
+   BOOKING & HELP SELF-SERVICE VIEWS
+   ================================================================ */
+#arch-widget-container .arch-panel-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+#arch-widget-container .arch-panel-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+#arch-widget-container .arch-panel-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+#arch-widget-container .arch-panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--arch-text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+#arch-widget-container .arch-panel-sub {
+  font-size: 12px;
+  color: var(--arch-text-muted);
+  margin: 2px 0 0;
+}
+
+#arch-widget-container .arch-field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--arch-text-secondary);
+  margin-bottom: 5px;
+}
+
+#arch-widget-container .arch-field-input,
+#arch-widget-container .arch-field-select {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  color: var(--arch-text);
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#arch-widget-container .arch-field-input:focus,
+#arch-widget-container .arch-field-select:focus {
+  border-color: var(--arch-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+#arch-widget-container .arch-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+#arch-widget-container .arch-slot-btn {
+  padding: 7px 6px;
+  border-radius: 9px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: var(--arch-text);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+#arch-widget-container .arch-slot-btn:hover {
+  border-color: var(--arch-primary);
+  color: var(--arch-primary);
+}
+
+#arch-widget-container .arch-slot-btn.arch-slot-active {
+  background: var(--arch-primary);
+  border-color: var(--arch-primary);
+  color: #FFFFFF;
+}
+
+#arch-widget-container .arch-primary-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: none;
+  background: var(--arch-primary);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+#arch-widget-container .arch-primary-btn:hover {
+  opacity: 0.94;
+}
+
+#arch-widget-container .arch-primary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#arch-widget-container .arch-help-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 13px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+#arch-widget-container .arch-help-card-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--arch-text);
+}
+
+#arch-widget-container .arch-help-card-body {
+  font-size: 11.5px;
+  color: var(--arch-text-muted);
+  line-height: 1.48;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#arch-widget-container .arch-help-ask-btn {
+  align-self: flex-start;
+  margin-top: 3px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--arch-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+#arch-widget-container .arch-help-ask-btn:hover {
+  text-decoration: underline;
+}
+
+/* ================================================================
+   BOTTOM NAVIGATION DOCK (CHAT / BOOK / HELP)
+   ================================================================ */
+#arch-widget-container .arch-dock {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #FFFFFF;
+  border-top: 1px solid var(--arch-border);
+  padding: 6px 10px 4px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+#arch-widget-container .arch-dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #64748B;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+#arch-widget-container .arch-dock-btn:hover {
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+#arch-widget-container .arch-dock-btn.arch-dock-active {
+  color: var(--arch-primary);
+  background: #F1F5F9;
+  background: color-mix(in srgb, var(--arch-primary) 12%, #FFFFFF);
+}
+
+#arch-widget-container .arch-powered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #64748B;
+  padding: 3px 0 8px;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+/* Typing Indicator */
+#arch-widget-container .arch-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  border-top-left-radius: 4px;
+  width: fit-content;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 11.5px;
+  color: #64748B;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+#arch-widget-container .arch-typing-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+#arch-widget-container .arch-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--arch-primary);
+  border-radius: 50%;
+  animation: archBounce 1.4s infinite ease-in-out both;
+}
+
+#arch-widget-container .arch-dot:nth-child(1) { animation-delay: -0.32s; }
+#arch-widget-container .arch-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes archBounce {
+  0%, 80%, 100% { transform: scale(0.35); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes archSlideUp {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes archMsgIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Short Desktop Viewports (e.g., 800x560 / 960x640) */
+@media (max-height: 700px) {
+  #arch-widget-container .arch-chat-window {
+    bottom: 84px;
+    max-height: calc(100vh - 96px);
+  }
+  #arch-widget-container .arch-chat-window.arch-expanded {
+    bottom: 16px;
+    max-height: calc(100vh - 32px);
+  }
+  #arch-widget-container .arch-header {
+    padding: 12px 14px 10px;
+  }
+  #arch-widget-container .arch-quick-chips {
+    padding: 6px 12px;
+  }
+  #arch-widget-container .arch-composer-wrap {
+    padding: 7px 12px;
+  }
+  #arch-widget-container .arch-dock {
+    padding: 4px 8px 2px;
+  }
+  #arch-widget-container .arch-powered {
+    padding: 2px 0 5px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  #arch-widget-container .arch-chat-window,
+  #arch-widget-container .arch-chat-window.arch-expanded {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100vh;
+    max-height: 100dvh;
+    bottom: 0;
+    right: 0;
+    border-radius: 0;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #arch-widget-container *,
+  #arch-widget-container *::before,
+  #arch-widget-container *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
